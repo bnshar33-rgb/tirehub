@@ -4,7 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#0b1326">
-<script>try{if(localStorage.getItem("th_theme")==="light"){var r=document.documentElement;r.classList.add("light");r.classList.remove("dark");}}catch(e){}</script>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TireHub">
+<meta name="format-detection" content="telephone=no">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<script>try{if(localStorage.getItem("th_theme")==="light"){var r=document.documentElement;r.classList.add("light");r.classList.remove("dark");var mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content','#f4f8f5');}}catch(e){}</script>
 <title>TireHub</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <script id="tailwind-config">
@@ -72,9 +80,15 @@ tailwind.config = {
 <style>
   :root{--c-tertiary-fixed-dim:255 179 174;--c-background:11 19 38;--c-inverse-primary:0 108 74;--c-primary-fixed-dim:104 219 169;--c-surface-container-high:34 42 61;--c-on-secondary-container:0 49 31;--c-outline-variant:61 74 66;--c-tertiary-fixed:255 218 215;--c-on-error-container:255 218 214;--c-inverse-surface:218 226 253;--c-on-background:218 226 253;--c-error:255 180 171;--c-primary-container:37 164 117;--c-tertiary:255 179 174;--c-surface-bright:49 57 77;--c-on-primary:0 56 37;--c-secondary-fixed-dim:78 222 163;--c-on-tertiary:96 18 20;--c-on-surface-variant:188 202 192;--c-on-secondary:0 56 36;--c-on-tertiary-fixed-variant:127 41 40;--c-on-error:105 0 5;--c-primary-fixed:133 248 196;--c-surface-container-highest:45 52 73;--c-on-tertiary-container:87 11 14;--c-on-tertiary-fixed:65 0 4;--c-surface-container-low:19 27 46;--c-surface-container-lowest:6 14 32;--c-error-container:147 0 10;--c-surface-variant:45 52 73;--c-on-secondary-fixed-variant:0 82 54;--c-surface-container:23 31 51;--c-inverse-on-surface:40 48 68;--c-surface-dim:11 19 38;--c-surface:11 19 38;--c-on-primary-fixed-variant:0 81 55;--c-secondary-fixed:111 251 190;--c-on-primary-fixed:0 33 20;--c-primary:104 219 169;--c-on-surface:218 226 253;--c-outline:135 148 139;--c-secondary-container:0 165 114;--c-on-secondary-fixed:0 33 19;--c-surface-tint:104 219 169;--c-secondary:78 222 163;--c-tertiary-container:221 112 107;--c-on-primary-container:0 49 31;}
   html.light{--c-background:244 248 245;--c-surface:244 248 245;--c-surface-dim:213 220 215;--c-surface-bright:255 255 255;--c-surface-container-lowest:255 255 255;--c-surface-container-low:237 243 239;--c-surface-container:229 236 231;--c-surface-container-high:219 228 222;--c-surface-container-highest:209 220 213;--c-surface-variant:209 220 213;--c-surface-tint:0 108 74;--c-inverse-surface:43 50 46;--c-inverse-on-surface:236 242 237;--c-inverse-primary:104 219 169;--c-on-surface:20 28 24;--c-on-background:20 28 24;--c-on-surface-variant:58 72 64;--c-outline:90 104 95;--c-outline-variant:157 176 164;--c-primary:0 108 74;--c-on-primary:255 255 255;--c-primary-container:0 131 90;--c-on-primary-container:255 255 255;--c-primary-fixed:0 77 52;--c-primary-fixed-dim:0 90 62;--c-on-primary-fixed:0 33 20;--c-on-primary-fixed-variant:0 81 55;--c-secondary:0 105 74;--c-on-secondary:255 255 255;--c-secondary-container:196 244 222;--c-on-secondary-container:0 49 31;--c-secondary-fixed:111 251 190;--c-secondary-fixed-dim:78 222 163;--c-on-secondary-fixed:0 33 19;--c-on-secondary-fixed-variant:0 82 54;--c-tertiary:156 59 55;--c-on-tertiary:255 255 255;--c-tertiary-container:255 218 215;--c-on-tertiary-container:65 0 4;--c-tertiary-fixed:255 218 215;--c-tertiary-fixed-dim:255 179 174;--c-on-tertiary-fixed:65 0 4;--c-on-tertiary-fixed-variant:127 41 40;--c-error:186 26 26;--c-on-error:255 255 255;--c-error-container:255 218 214;--c-on-error-container:147 0 10;}
-  html{color-scheme:dark} html.light{color-scheme:light}
+  html{color-scheme:dark;overscroll-behavior-y:contain;-webkit-tap-highlight-color:transparent;}
+  html.light{color-scheme:light}
   .th-light{display:none} html.light .th-light{display:inline-block} html.light .th-dark{display:none}
-  html, body { margin: 0; padding: 0; font-family: "Cairo", "Inter", "Segoe UI", Tahoma, sans-serif; }
+  html, body { margin: 0; padding: 0; font-family: "Cairo", "Inter", "Segoe UI", Tahoma, sans-serif; -webkit-text-size-adjust: 100%; }
+  .safe-top{padding-top:env(safe-area-inset-top)}
+  .safe-bottom{padding-bottom:env(safe-area-inset-bottom)}
+  .safe-x{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+  .ios-scroll{-webkit-overflow-scrolling:touch}
+  @media (max-width:1023px){input,select,textarea{font-size:16px !important;}}
   ::-webkit-scrollbar { width: 6px; height: 6px; }
   ::-webkit-scrollbar-thumb { background: rgb(var(--c-surface-container-highest)); border-radius: 999px; }
   input[readonly], input:disabled, select:disabled { opacity: .65; cursor: not-allowed; }
@@ -83,7 +97,13 @@ tailwind.config = {
 </head>
 <body class="bg-surface text-on-surface min-h-screen antialiased selection:bg-primary selection:text-on-primary">
 <div id="app"></div>
-<div id="toast" class="fixed bottom-5 left-5 z-[100] hidden bg-primary text-on-primary font-bold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 text-sm"></div>
+<div id="toast" class="fixed bottom-24 lg:bottom-5 left-4 right-4 sm:right-auto sm:left-5 z-[100] hidden bg-primary text-on-primary font-bold px-4 py-3 rounded-xl shadow-2xl flex items-center gap-2 text-sm"></div>
+<div id="updBar" class="fixed bottom-24 lg:bottom-5 right-4 z-[105] hidden bg-surface-container-high border border-primary/40 text-on-surface px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 text-xs sm:text-sm">
+  <span class="material-symbols-outlined text-primary">system_update</span>
+  <span>يتوفر تحديث جديد للتطبيق</span>
+  <button onclick="applyAppUpdate()" class="px-3 py-1.5 rounded-xl bg-primary text-on-primary font-bold text-xs">تحديث الآن</button>
+</div>
+<iframe id="printFrame" class="hidden" aria-hidden="true"></iframe>
 
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="config.js"></script>
@@ -91,7 +111,6 @@ tailwind.config = {
 <script>
 /* TireHub — لوحة المدير manager.html (الصفحة الأخرى: worker.html) */
 const $=s=>document.querySelector(s);
-
 const $$=s=>document.querySelectorAll(s);
 (function(){
   const m=[];
@@ -104,52 +123,43 @@ const $$=s=>document.querySelectorAll(s);
   }
 })();
 
-const sb=supabase.createClient(SB_URL.trim(),SB_KEY.trim());
+const sb=supabase.createClient(SB_URL.trim(),SB_KEY.trim(),{
+  auth:{
+    persistSession:true,
+    autoRefreshToken:true,
+    detectSessionInUrl:false,
+    storageKey:'th_auth_session'
+  }
+});
 
 const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-
 const R=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})+' ر.س';
-
 const N0=n=>(n/100).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
-
 const H=v=>{const n=Number(v);return isNaN(n)||v===''?NaN:Math.round(n*100)};
-
 const today=()=>new Date().toLocaleDateString('en-CA',{timeZone:'Asia/Riyadh'});
-
 const shiftDays=(d,n)=>{const dt=new Date(d+'T12:00:00Z');dt.setUTCDate(dt.getUTCDate()+n);return dt.toISOString().slice(0,10)};
-
 const AM=['cash','mada','transfer','credit'];
-
 const MT={cash:'نقد',mada:'مدى',transfer:'تحويل',credit:'آجل',mixed:'مختلط'};
-
 const net=s=>s.qty*s.unit_price-s.discount, cogs=s=>s.qty*s.unit_cost;
-
 const tot=s=>net(s)+(s.vat_amt||0);
-
 const cls=n=>n>=0?'text-secondary':'text-error';
-
 const payTxt=s=>s.method==='mixed'?AM.filter(k=>s[k+'_amt']>0).map(k=>MT[k]+' '+R(s[k+'_amt'])).join(' + '):(MT[s.method]||'');
-
 const mth=a=>{const k=AM.filter(x=>a[x+'_amt']>0);return k.length>1?'mixed':(k[0]||'cash')};
 
 let me,branches=[],names={},V={per:'t',br:0,cb:0,cd:''},subbed=false,stSub=false;
-
-let DATA={S:[],E:[]},WK_DATA=[],PR=[],STK={},TAB='s',WT='s',SET={},CD={},HIST=[],NEWLOGO=null,EVR=0,IMP=[];
-
-let S_PAGE=1, S_Q='', INV_Q='', INV_CAT='', INV_LOW=false, SEL_CAT='', SEL_METH='cash';
-
+let DATA={S:[],E:[]},PR=[],STK={},TAB='s',SET={},CD={},HIST=[],NEWLOGO=null,EVR=0,IMP=[];
+let S_PAGE=1, S_Q='', INV_Q='', INV_CAT='', INV_LOW=false;
+let _swReg=null, _waitingSW=null, _lastLowCount=-1;
 const S_PER_PAGE=25;
 
 const bname=id=>(branches.find(b=>b.id===id)||{}).name||'مشترك';
-
 const pn=p=>[p.name,p.brand,p.size].filter(Boolean).join(' - ');
-
 const sq=(pid,b)=>STK[pid+'_'+b]||0;
-
 const vr=()=>Number(SET.vat_rate)||0;
+const isIOS=()=>/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isStandalone=()=>window.navigator.standalone===true||window.matchMedia('(display-mode: standalone)').matches;
 
 const PCSS='@page{size:A4;margin:14mm}body{font:12px/1.6 "Segoe UI",Tahoma,sans-serif;color:#111}h2{margin:8px 0}table{width:100%;border-collapse:collapse;margin:8px 0}th,td{border:1px solid #aaa;padding:3px 6px;text-align:right}th{background:#eee}.s td{width:25%}.sg{margin-top:48px;display:flex;justify-content:space-between}tr{page-break-inside:avoid}';
-
 const hdr=(cfg=SET)=>`<div style="display:flex;align-items:center;gap:12px;border-bottom:2px solid #222;padding-bottom:8px">${cfg.logo?`<img src="${cfg.logo}" style="height:56px">`:''}<div><div style="font-size:18px;font-weight:700">${esc(cfg.name||'TireHub')}</div><div>${esc(cfg.phone||'')}${cfg.vat_no?' | الرقم الضريبي: '+esc(cfg.vat_no):''}</div></div></div>`;
 
 function toast(msg){
@@ -167,18 +177,129 @@ function toggleDrawer(open){
 }
 
 function openModal(id){const el=document.getElementById(id);if(el)el.classList.remove('hidden');}
-
 function closeModal(id){const el=document.getElementById(id);if(el)el.classList.add('hidden');}
+
+function printHTML(html){
+  if(!isStandalone()){
+    const w=window.open('','_blank');
+    if(w){
+      w.document.open();w.document.write(html);w.document.close();w.focus();
+      setTimeout(()=>w.print(),400);
+      return;
+    }
+  }
+  const f=$('#printFrame');
+  if(!f) return alert('اسمح بالنوافذ المنبثقة ثم أعد المحاولة');
+  const doc=f.contentWindow.document;
+  doc.open();doc.write(html);doc.close();
+  setTimeout(()=>{f.contentWindow.focus();f.contentWindow.print();},350);
+}
+
+function iosInstallBanner(){
+  try{if(!isIOS()||isStandalone()||localStorage.getItem('th_hide_a2hs')==='1')return '';}catch(e){return '';}
+  return `
+  <div id="a2hs" class="mb-4 bg-surface-container-high border border-primary/30 rounded-2xl p-3.5 flex items-center justify-between gap-3 text-xs">
+    <div class="flex items-center gap-2.5">
+      <span class="material-symbols-outlined text-primary">install_mobile</span>
+      <span>لتثبيت <b>TireHub</b> كتطبيق آيفون مستقل: اضغط زر المشاركة <b class="text-primary">⎋</b> ثم <b>إضافة إلى الصفحة الرئيسية</b>.</span>
+    </div>
+    <button onclick="try{localStorage.setItem('th_hide_a2hs','1')}catch(e){};$('#a2hs').remove()" class="p-1 text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined text-[18px]">close</span></button>
+  </div>`;
+}
+
+/* ---------------- PWA Service Worker + التحديث التلقائي + الإشعارات ---------------- */
+function initPWA(){
+  if(!('serviceWorker' in navigator)) return;
+  let refreshing=false;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(refreshing) return;
+    refreshing=true;
+    location.reload();
+  });
+
+  navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then((reg)=>{
+    _swReg=reg;
+    if(reg.waiting){_waitingSW=reg.waiting;showUpdateBar();}
+    reg.addEventListener('updatefound',()=>{
+      const nw=reg.installing;if(!nw)return;
+      nw.addEventListener('statechange',()=>{
+        if(nw.state==='installed'&&navigator.serviceWorker.controller){
+          _waitingSW=nw;
+          showUpdateBar();
+        }
+      });
+    });
+    setInterval(()=>{try{reg.update();}catch(e){}},30*60*1000);
+  }).catch(()=>{});
+}
+
+function showUpdateBar(){
+  const bar=$('#updBar');
+  if(bar) bar.classList.remove('hidden');
+}
+
+function applyAppUpdate(){
+  if(_waitingSW){_waitingSW.postMessage({type:'SKIP_WAITING'});}
+  else location.reload();
+}
+
+function urlB64ToU8(b64){
+  const pad='='.repeat((4-b64.length%4)%4);
+  const base=(b64+pad).replace(/-/g,'+').replace(/_/g,'/');
+  const raw=atob(base);
+  const out=new Uint8Array(raw.length);
+  for(let i=0;i<raw.length;i++) out[i]=raw.charCodeAt(i);
+  return out;
+}
+
+async function notifyLocal(title,body,tag='tirehub-alert'){
+  try{
+    if(localStorage.getItem('th_push_pref')!=='1') return;
+    if(!('Notification' in window)||Notification.permission!=='granted') return;
+    const reg=_swReg||(navigator.serviceWorker?await navigator.serviceWorker.ready.catch(()=>null):null);
+    if(reg&&reg.showNotification){
+      await reg.showNotification(title,{body,icon:'./icons/icon-192.png',badge:'./icons/icon-192.png',dir:'rtl',lang:'ar',tag});
+    }else{
+      new Notification(title,{body,icon:'./icons/icon-192.png',dir:'rtl',lang:'ar',tag});
+    }
+  }catch(e){}
+}
+
+async function togglePushPref(){
+  if(!('Notification' in window)) return alert('المتصفح لا يدعم الإشعارات.');
+  if(isIOS()&&!isStandalone()) return alert('على الآيفون: يجب إضافة التطبيق للشاشة الرئيسية أولاً ثم فتحه من الأيقونة لتفعيل الإشعارات.');
+  let cur='0';
+  try{cur=localStorage.getItem('th_push_pref')||'0';}catch(e){}
+  if(cur==='1'&&Notification.permission==='granted'){
+    try{localStorage.setItem('th_push_pref','0');}catch(e){}
+    toast('تم إيقاف تنبيهات التطبيق');
+    if(TAB==='g') setView();
+    return;
+  }
+  const perm=await Notification.requestPermission();
+  if(perm!=='granted') return alert('تم رفض إذن الإشعارات من إعدادات الجهاز.');
+  try{localStorage.setItem('th_push_pref','1');}catch(e){}
+  if(_swReg&&_swReg.pushManager&&typeof VAPID_PUBLIC_KEY!=='undefined'&&VAPID_PUBLIC_KEY){
+    try{
+      const sub=await _swReg.pushManager.getSubscription()||await _swReg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:urlB64ToU8(VAPID_PUBLIC_KEY)});
+      window.__TH_PUSH_SUB=sub;
+    }catch(e){}
+  }
+  await notifyLocal('TireHub','تم تفعيل إشعارات المبيعات والمخزون بنجاح','tirehub-welcome');
+  toast('تم تفعيل الإشعارات');
+  if(TAB==='g') setView();
+}
 
 function loginView(msg){
   $('#app').innerHTML=`
-  <div class="min-h-screen flex items-center justify-center p-4 relative overflow-hidden">
-    <button type="button" onclick="toggleTheme()" title="تبديل الوضع (نهاري / ليلي)" aria-label="تبديل الوضع" class="absolute top-4 left-4 z-10 p-2.5 rounded-xl bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined th-dark">light_mode</span><span class="material-symbols-outlined th-light">dark_mode</span></button>
+  <div class="min-h-screen flex items-center justify-center p-4 safe-top safe-bottom relative overflow-hidden">
+    <button type="button" onclick="toggleTheme()" title="تبديل الوضع (نهاري / ليلي)" aria-label="تبديل الوضع" class="absolute top-4 left-4 mt-[env(safe-area-inset-top)] z-10 p-2.5 rounded-xl bg-surface-container-high text-on-surface-variant hover:text-on-surface transition-colors"><span class="material-symbols-outlined th-dark">light_mode</span><span class="material-symbols-outlined th-light">dark_mode</span></button>
     <div class="absolute inset-0 pointer-events-none flex items-center justify-center -z-10">
       <div class="w-[500px] h-[500px] rounded-full bg-primary/10 blur-[120px]"></div>
       <div class="w-[300px] h-[300px] rounded-full bg-secondary/5 blur-[100px] translate-x-32 -translate-y-32"></div>
     </div>
     <div class="w-full max-w-md flex flex-col items-center">
+      ${iosInstallBanner()}
       <div class="flex flex-col items-center mb-8">
         <div class="w-16 h-16 rounded-2xl bg-surface-container-high shadow-lg flex items-center justify-center text-primary mb-4 relative">
           <div class="absolute inset-0 rounded-2xl bg-primary/20 blur-md opacity-60"></div>
@@ -202,7 +323,7 @@ function loginView(msg){
             <label class="text-xs font-medium text-on-surface" for="em">البريد الإلكتروني أو اسم المستخدم</label>
             <div class="relative flex items-center">
               <span class="absolute right-3 material-symbols-outlined text-outline text-[20px]">badge</span>
-              <input id="em" type="email" autocomplete="username" required placeholder="name@tirehub.com"
+              <input id="em" type="email" autocomplete="username" autocapitalize="none" spellcheck="false" required placeholder="name@tirehub.com"
                 class="w-full bg-surface-container-high text-on-surface placeholder-outline/60 text-sm rounded-xl py-3 pr-10 pl-4 focus:outline-none focus:ring-2 focus:ring-primary">
             </div>
           </div>
@@ -234,27 +355,63 @@ function loginView(msg){
 }
 
 async function login(){
+  if(navigator.onLine===false) return loginView('لا يوجد اتصال بالإنترنت حالياً.');
   const btn=$('#lgBtn');if(btn)btn.disabled=true;
   const {error}=await sb.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
   if(error) return loginView('تعذر الدخول: '+error.message);
+  try{sessionStorage.setItem('th_last_active',String(Date.now()));}catch(e){}
   start();
 }
 
-async function logout(){await sb.auth.signOut();location.reload();}
+async function logout(){
+  me=null;DATA={S:[],E:[]};HIST=[];PR=[];STK={};
+  try{sessionStorage.removeItem('th_last_active');}catch(e){}
+  try{await sb.auth.signOut();}catch(e){}
+  location.reload();
+}
+
+function offlineRetryView(msg){
+  $('#app').innerHTML=`
+  <div class="min-h-screen flex items-center justify-center p-4 safe-top safe-bottom">
+    <div class="max-w-md w-full bg-surface-container p-6 rounded-2xl shadow-xl text-center border border-outline-variant/20">
+      <div class="w-14 h-14 mx-auto mb-4 rounded-2xl bg-error-container text-error flex items-center justify-center"><span class="material-symbols-outlined text-3xl">wifi_off</span></div>
+      <h3 class="text-lg font-bold mb-2">تعذر الاتصال بالخادم</h3>
+      <p class="text-sm text-on-surface-variant mb-5">${esc(msg||'تحقق من الاتصال بالإنترنت. جلستك ما زالت محفوظة بأمان.')}</p>
+      <button onclick="start()" class="w-full py-3 rounded-xl bg-primary text-on-primary font-bold text-sm">إعادة المحاولة</button>
+    </div>
+  </div>`;
+}
 
 async function start(){
+  try{
+    const last=Number(sessionStorage.getItem('th_last_active')||0);
+    if(last&&Date.now()-last>IDLE_MIN*60000){await logout();return;}
+  }catch(e){}
+
   const {data:{session}}=await sb.auth.getSession();
   if(!session) return loginView();
+
   const {data:p,error:pe}=await sb.from('profiles').select('*').eq('id',session.user.id).maybeSingle();
+  if(pe&&(!navigator.onLine||/fetch|network|timeout|load/i.test(pe.message))){
+    return offlineRetryView('أنت غير متصل بالإنترنت أو الشبكة بطيئة حالياً.');
+  }
   if(!p){await sb.auth.signOut();return loginView(pe?'تعذر قراءة الحساب: '+pe.message:'الحساب غير مفعّل: لا يوجد لهذا البريد صف في جدول profiles');}
   if(p.role==='worker'){location.replace('worker.html');return;}
   if(p.role!=='manager'){await sb.auth.signOut();return loginView('صلاحية الحساب غير معروفة');}
+
   me=p;
+  const qp=new URLSearchParams(location.search).get('tab');
+  if(qp&&['s','i','c','g'].includes(qp)) TAB=qp;
+
   const b=await sb.from('branches').select('*').order('id');
   branches=b.data||[];
   if(!subbed){
     subbed=true;
-    sb.channel('s').on('postgres_changes',{event:'*',schema:'public',table:'sales'},()=>mgrLoad()).subscribe();
+    sb.channel('s').on('postgres_changes',{event:'INSERT',schema:'public',table:'sales'},(payload)=>{
+      mgrLoad();
+      const row=payload&&payload.new;
+      if(row&&row.item) notifyLocal('عملية بيع جديدة',`${row.item} ×${row.qty} — ${R(tot(row))}`,'sale-'+row.id);
+    }).on('postgres_changes',{event:'UPDATE',schema:'public',table:'sales'},()=>mgrLoad()).subscribe();
   }
   await loadInv();
   await loadSet();
@@ -284,6 +441,10 @@ function showLowInv(){INV_LOW=true;INV_Q='';INV_CAT='';mtab('i');}
 function alertBox(){
   const l=lowList();
   const dot=$('#notifDot');if(dot)dot.classList.toggle('hidden',!l.length);
+  if(_lastLowCount>=0&&l.length>_lastLowCount){
+    notifyLocal('تنبيه انخفاض المخزون',`وصل ${l.length} صنفاً للحد الأدنى للمخزون`,'low-stock');
+  }
+  _lastLowCount=l.length;
   if(!l.length) return '';
   return `
   <div class="w-full bg-error-container text-on-error-container rounded-2xl p-4 sm:p-5 mb-6 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
@@ -333,7 +494,7 @@ async function mgrView(){
   (pr.data||[]).forEach(x=>names[x.id]=x.name);
   $('#app').innerHTML=`
   <div id="sbOverlay" onclick="toggleDrawer(false)" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 hidden lg:hidden"></div>
-  <aside id="sidebar" class="fixed right-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-6 pb-8 border-l border-outline-variant/20 transition-transform duration-200 translate-x-full lg:translate-x-0">
+  <aside id="sidebar" class="fixed right-0 top-0 h-full w-64 bg-surface-container-low z-50 flex flex-col pt-[max(1.5rem,env(safe-area-inset-top))] pb-[max(2rem,env(safe-area-inset-bottom))] border-l border-outline-variant/20 transition-transform duration-200 translate-x-full lg:translate-x-0">
     <div class="px-6 mb-8 flex items-center justify-between">
       <div class="flex items-center gap-2.5"><div id="brandLogo"></div><span id="brandName" class="text-lg font-bold text-on-surface">TireHub</span></div>
       <button onclick="toggleDrawer(false)" class="lg:hidden text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button>
@@ -358,28 +519,41 @@ async function mgrView(){
     </div>
   </aside>
 
-  <div class="lg:pr-64 min-h-screen flex flex-col">
-    <header class="sticky top-0 h-16 bg-surface/85 backdrop-blur-xl border-b border-outline-variant/20 z-30 flex items-center justify-between px-4 sm:px-6">
-      <div class="flex items-center gap-3">
-        <button onclick="toggleDrawer(true)" class="lg:hidden p-2 rounded-xl bg-surface-container-high text-on-surface"><span class="material-symbols-outlined">menu</span></button>
-        <div class="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded-xl text-xs sm:text-sm text-on-surface font-medium">
-          <span class="material-symbols-outlined text-primary text-[18px]">store</span><span>لوحة الإدارة — ${branches.length} فروع</span>
+  <div class="lg:pr-64 min-h-screen flex flex-col safe-x">
+    <header class="sticky top-0 pt-[env(safe-area-inset-top)] bg-surface/85 backdrop-blur-xl border-b border-outline-variant/20 z-30">
+      <div class="h-16 flex items-center justify-between px-4 sm:px-6">
+        <div class="flex items-center gap-3">
+          <button onclick="toggleDrawer(true)" class="lg:hidden p-2 rounded-xl bg-surface-container-high text-on-surface"><span class="material-symbols-outlined">menu</span></button>
+          <div class="flex items-center gap-2 bg-surface-container-high px-3 py-1.5 rounded-xl text-xs sm:text-sm text-on-surface font-medium">
+            <span class="material-symbols-outlined text-primary text-[18px]">store</span><span>لوحة الإدارة — ${branches.length} فروع</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="toggleTheme()" title="تبديل الوضع (نهاري / ليلي)" aria-label="تبديل الوضع" class="p-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined th-dark">light_mode</span><span class="material-symbols-outlined th-light">dark_mode</span></button>
+          <button onclick="const a=$('#alr');if(a)a.scrollIntoView({behavior:'smooth'})" class="relative p-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors">
+            <span class="material-symbols-outlined">notifications</span><span id="notifDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
+          </button>
+          <span class="hidden sm:inline text-sm text-on-surface-variant font-medium">${esc(me.name)}</span>
+          <button onclick="logout()" class="lg:hidden p-2 rounded-xl text-error hover:bg-error-container/40" title="خروج"><span class="material-symbols-outlined">logout</span></button>
         </div>
       </div>
-      <div class="flex items-center gap-3">
-        <button onclick="toggleTheme()" title="تبديل الوضع (نهاري / ليلي)" aria-label="تبديل الوضع" class="p-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined th-dark">light_mode</span><span class="material-symbols-outlined th-light">dark_mode</span></button>
-        <button onclick="const a=$('#alr');if(a)a.scrollIntoView({behavior:'smooth'})" class="relative p-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors">
-          <span class="material-symbols-outlined">notifications</span><span id="notifDot" class="hidden absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-error"></span>
-        </button>
-        <span class="hidden sm:inline text-sm text-on-surface-variant font-medium">${esc(me.name)}</span>
-        <button onclick="logout()" class="sm:hidden p-2 rounded-xl text-error hover:bg-error-container/40"><span class="material-symbols-outlined">logout</span></button>
-      </div>
     </header>
-    <main class="flex-1 p-4 sm:p-6 max-w-[1440px] w-full mx-auto">
+    <main class="flex-1 p-4 sm:p-6 pb-24 lg:pb-6 max-w-[1440px] w-full mx-auto ios-scroll">
+      ${iosInstallBanner()}
       <div id="alr">${alertBox()}</div>
       <div id="tab"></div>
     </main>
-  </div>`;
+  </div>
+
+  <!-- شريط تنقل سفلي أصلي لتجربة iOS على الجوال والآيباد -->
+  <nav aria-label="التنقل السريع" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-surface-container-low/95 backdrop-blur-xl border-t border-outline-variant/20 safe-bottom">
+    <div class="grid grid-cols-4 h-16 px-1">
+      <button id="mb_s" onclick="mtab('s')" class="flex flex-col items-center justify-center gap-0.5 text-[11px] transition-colors"><span class="material-symbols-outlined text-[22px]">point_of_sale</span><span>المبيعات</span></button>
+      <button id="mb_i" onclick="mtab('i')" class="flex flex-col items-center justify-center gap-0.5 text-[11px] transition-colors"><span class="material-symbols-outlined text-[22px]">inventory_2</span><span>المخزون</span></button>
+      <button id="mb_c" onclick="mtab('c')" class="flex flex-col items-center justify-center gap-0.5 text-[11px] transition-colors"><span class="material-symbols-outlined text-[22px]">calculate</span><span>الإقفال</span></button>
+      <button id="mb_g" onclick="mtab('g')" class="flex flex-col items-center justify-center gap-0.5 text-[11px] transition-colors"><span class="material-symbols-outlined text-[22px]">settings</span><span>الإعدادات</span></button>
+    </div>
+  </nav>`;
   applyBrand();
   mtab(TAB);
 }
@@ -388,8 +562,14 @@ function mtab(t){
   TAB=t;toggleDrawer(false);
   const onCls='w-full flex items-center px-4 py-3.5 rounded-xl transition-all text-right bg-primary-container text-on-primary-container font-bold shadow-sm';
   const offCls='w-full flex items-center px-4 py-3.5 rounded-xl transition-all text-right text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface';
-  ['s','i','c','g'].forEach(k=>{$('#t_'+k).className=k===t?onCls:offCls;});
+  const mOn='flex flex-col items-center justify-center gap-0.5 text-[11px] text-primary font-bold';
+  const mOff='flex flex-col items-center justify-center gap-0.5 text-[11px] text-on-surface-variant';
+  ['s','i','c','g'].forEach(k=>{
+    if($('#t_'+k)) $('#t_'+k).className=k===t?onCls:offCls;
+    if($('#mb_'+k)) $('#mb_'+k).className=k===t?mOn:mOff;
+  });
   ({s:salesTab,i:invRender,c:closeView,g:setView})[t]();
+  window.scrollTo({top:0,behavior:'instant'});
 }
 
 function salesTab(){
@@ -471,6 +651,7 @@ function rng(k){
 }
 
 async function addExp(){
+  if(navigator.onLine===false) return alert('لا يوجد اتصال بالإنترنت — أعد الاتصال ثم احفظ.');
   const a=H($('#ea').value);
   if(isNaN(a)||a<=0||!$('#ec').value.trim())return alert('أدخل النوع والمبلغ');
   const {error}=await sb.from('expenses').insert({branch_id:$('#eb').value?+$('#eb').value:null,category:$('#ec').value.trim(),amount:a,paid_cash:$('#ep').value==='1',note:$('#en').value.trim()||null});
@@ -479,6 +660,7 @@ async function addExp(){
 }
 
 async function voidRow(t,id){
+  if(navigator.onLine===false) return alert('لا يوجد اتصال بالإنترنت.');
   const r=prompt('سبب الإلغاء:');if(!r)return;
   const {error}=await sb.from(t).update({void:true,void_reason:r}).eq('id',id);
   if(error)return alert(error.message);
@@ -521,6 +703,7 @@ function edUI(){
 }
 
 async function saveEdit(id){
+  if(navigator.onLine===false) return alert('لا يوجد اتصال بالإنترنت.');
   const g=k=>$('#e_'+k).value,q=parseInt(g('q'),10),p=H(g('p')),c=H(g('c')),d=H(g('d'));
   if(!g('it').trim())return alert('أدخل المنتج');
   if(!(q>0)||[p,c,d].some(v=>isNaN(v)||v<0))return alert('تحقق من الأرقام');
@@ -668,15 +851,13 @@ function printRep(){
   const rev=sum(S,net),cg=sum(S,cogs),ex=sum(E,x=>x.amount),pm=k=>sum(S,x=>x[k+'_amt']);
   const rg=V.from===V.to?V.from:V.from+' إلى '+V.to,br=V.br?bname(V.br):'كل الفروع';
   const rows=S.slice().reverse().map(x=>`<tr><td>${x.id}</td><td>${x.sale_date}</td><td>${esc(bname(x.branch_id))}</td><td>${esc(names[x.worker_id]||'')}</td><td>${esc(x.item)} ×${x.qty}</td><td>${R(tot(x))}</td><td>${esc(payTxt(x))}</td></tr>`).join('');
-  const w=window.open('','_blank');if(!w)return alert('اسمح بالنوافذ المنبثقة ثم أعد المحاولة');
-  w.document.write(`<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>تقرير ${esc(rg)}</title><style>${PCSS}</style></head><body>
+  printHTML(`<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>تقرير ${esc(rg)}</title><style>${PCSS}</style></head><body>
   ${hdr()}<h2>تقرير المبيعات</h2><div>الفترة: ${esc(rg)} | ${esc(br)} | تاريخ الطباعة: ${today()}</div>
   <table class="s"><tr><td>الإيرادات (دون ضريبة): ${R(rev)}</td><td>نقد: ${R(pm('cash'))}</td><td>مدى: ${R(pm('mada'))}</td><td>تحويل: ${R(pm('transfer'))}</td></tr>
   <tr><td>آجل: ${R(pm('credit'))}</td><td>تكلفة البضاعة: ${R(cg)}</td><td>مجمل الربح: ${R(rev-cg)}</td><td>المصروفات: ${R(ex)}</td></tr>
   <tr><td>صافي الربح: ${R(rev-cg-ex)}</td><td>الضريبة المحصّلة: ${R(sum(S,x=>x.vat_amt||0))}</td><td colspan="2">عدد الفواتير: ${S.length}</td></tr></table>
   <table><tr><th>رقم</th><th>التاريخ</th><th>الفرع</th><th>العامل</th><th>البند</th><th>الإجمالي</th><th>الدفع</th></tr>${rows||'<tr><td colspan="7">لا توجد عمليات</td></tr>'}</table>
   <div class="sg"><span>اعتماد المدير: ____________</span><span>التوقيع: ____________</span></div></body></html>`);
-  w.document.close();w.focus();setTimeout(()=>w.print(),400);
 }
 
 function invTable(){
@@ -744,10 +925,10 @@ function invRender(){
 
   <div id="stt">${invTable()}</div>
 
-  <div id="addProductModal" class="fixed inset-0 bg-surface/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+  <div id="addProductModal" class="fixed inset-0 bg-surface/80 backdrop-blur-md z-50 flex items-center justify-center p-4 safe-top safe-bottom hidden">
     <div class="bg-surface-container w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-outline-variant/20">
       <div class="p-5 bg-surface-container-high flex items-center justify-between"><h3 class="text-base font-bold text-on-surface">إضافة صنف جديد</h3><button onclick="closeModal('addProductModal')" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button></div>
-      <div class="p-5 overflow-y-auto grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="p-5 overflow-y-auto ios-scroll grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div><label class="block text-xs text-on-surface-variant mb-1">الاسم</label><input id="n_n" placeholder="مثال: إطار 205/55R16" class="w-full bg-surface-container-high text-on-surface p-2.5 rounded-xl text-sm"></div>
         <div><label class="block text-xs text-on-surface-variant mb-1">التصنيف</label><input id="n_c" list="cl" class="w-full bg-surface-container-high text-on-surface p-2.5 rounded-xl text-sm"><datalist id="cl">${cats.map(c=>`<option>${esc(c)}</option>`).join('')}</datalist></div>
         <div><label class="block text-xs text-on-surface-variant mb-1">الشركة / الماركة</label><input id="n_b" class="w-full bg-surface-container-high text-on-surface p-2.5 rounded-xl text-sm"></div>
@@ -761,10 +942,10 @@ function invRender(){
     </div>
   </div>
 
-  <div id="receiveModal" class="fixed inset-0 bg-surface/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+  <div id="receiveModal" class="fixed inset-0 bg-surface/80 backdrop-blur-md z-50 flex items-center justify-center p-4 safe-top safe-bottom hidden">
     <div class="bg-surface-container w-full max-w-xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-outline-variant/20">
       <div class="p-5 bg-surface-container-high flex items-center justify-between"><h3 class="text-base font-bold text-on-surface">استلام بضاعة / جرد</h3><button onclick="closeModal('receiveModal')" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button></div>
-      <div class="p-5 overflow-y-auto space-y-3">
+      <div class="p-5 overflow-y-auto ios-scroll space-y-3">
         <div><label class="block text-xs text-on-surface-variant mb-1">الصنف</label><select id="r_p" class="w-full bg-surface-container-high text-on-surface p-2.5 rounded-xl text-sm">${PR.map(p=>`<option value="${p.id}">${esc(pn(p))}</option>`).join('')}</select></div>
         <div><label class="block text-xs text-on-surface-variant mb-1">الفرع</label><select id="r_b" class="w-full bg-surface-container-high text-on-surface p-2.5 rounded-xl text-sm">${branches.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></div>
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -776,10 +957,10 @@ function invRender(){
     </div>
   </div>
 
-  <div id="importModal" class="fixed inset-0 bg-surface/80 backdrop-blur-md z-50 flex items-center justify-center p-4 hidden">
+  <div id="importModal" class="fixed inset-0 bg-surface/80 backdrop-blur-md z-50 flex items-center justify-center p-4 safe-top safe-bottom hidden">
     <div class="bg-surface-container w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh] border border-outline-variant/20">
       <div class="p-5 bg-surface-container-high flex items-center justify-between"><h3 class="text-base font-bold text-on-surface">استيراد المخزون من Excel</h3><button onclick="closeModal('importModal')" class="text-on-surface-variant hover:text-on-surface"><span class="material-symbols-outlined">close</span></button></div>
-      <div class="p-5 overflow-y-auto space-y-4">
+      <div class="p-5 overflow-y-auto ios-scroll space-y-4">
         <p class="text-xs text-on-surface-variant">نزّل القالب وعبّئه (التصنيف، الصنف، الشركة، المقاس، سعر الشراء، سعر البيع، الكمية، الفرع) ثم ارفعه ليُوزَّع الأصناف تلقائياً على التصنيفات.</p>
         <div class="flex flex-wrap items-center gap-3"><button onclick="tplX()" class="bg-surface-container-high hover:bg-surface-bright text-primary px-4 py-2 rounded-xl text-xs font-bold">تنزيل قالب Excel</button><input type="file" accept=".xlsx,.xls,.csv" onchange="xlFile(this.files[0])" class="text-xs text-on-surface-variant file:mr-2 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-primary file:text-on-primary file:font-bold cursor-pointer"></div>
         <div id="imp"></div>
@@ -789,6 +970,7 @@ function invRender(){
 }
 
 async function addProd(){
+  if(navigator.onLine===false) return alert('لا يوجد اتصال بالإنترنت.');
   const g=k=>$('#n_'+k).value.trim(),k=H(g('k')),p=H(g('p')),m=parseInt(g('m'),10);
   if(!g('n'))return alert('أدخل اسم الصنف');
   if(isNaN(k)||isNaN(p)||k<0||p<0||!(m>=0))return alert('تحقق من الأرقام');
@@ -798,6 +980,7 @@ async function addProd(){
 }
 
 async function recv(){
+  if(navigator.onLine===false) return alert('لا يوجد اتصال بالإنترنت.');
   const q=parseInt($('#r_q').value,10),c=H($('#r_c').value);
   if(!$('#r_p').value)return alert('أضف صنفًا أولًا');
   if(!(q>0)||isNaN(c)||c<0)return alert('أدخل الكمية وسعر الشراء');
@@ -807,6 +990,7 @@ async function recv(){
 }
 
 async function adj(){
+  if(navigator.onLine===false) return alert('لا يوجد اتصال بالإنترنت.');
   const q=parseInt($('#r_q').value,10);
   if(!$('#r_p').value||!(q>=0))return alert('اختر الصنف وأدخل الكمية الفعلية');
   if(!confirm('تعيين الكمية الفعلية إلى '+q+'؟'))return;
@@ -855,7 +1039,7 @@ async function closeData(){
     $('#cs').innerHTML=box+`<div class="bg-surface-container border border-primary/30 p-5 rounded-2xl flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-full bg-primary/20 flex items-center justify-center text-primary"><span class="material-symbols-outlined">lock</span></div>
       <div><div class="font-bold text-on-surface">هذا اليوم مقفل</div><div class="text-sm text-on-surface-variant">المتوقع: <b>${R(c.expected_cash)}</b> | الفعلي: <b>${R(c.actual_cash)}</b> | الفرق: <b class="${cls(c.diff)}">${R(c.diff)}</b></div></div></div>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center gap-2 flex-wrap">
         <button onclick="printClose(${c.id})" class="px-4 py-2 rounded-xl bg-primary text-on-primary text-xs font-bold flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">print</span><span>طباعة الإقفال</span></button>
         <button onclick="shareClose(${c.id})" class="px-4 py-2 rounded-xl bg-surface-container-high text-on-surface text-xs font-bold flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">share</span><span>مشاركة واتساب</span></button>
         ${mgr?`<button onclick="reopen(${c.id})" class="px-4 py-2 rounded-xl bg-error-container text-on-error-container text-xs font-bold flex items-center gap-1.5"><span class="material-symbols-outlined text-[16px]">lock_open</span><span>إعادة فتح اليوم</span></button>`:''}
@@ -915,6 +1099,7 @@ function clUI(){
 }
 
 async function doClose(){
+  if(navigator.onLine===false) return alert('لا يوجد اتصال بالإنترنت.');
   const a=H($('#ca').value);if(isNaN(a)||a<0||$('#ca').value==='')return alert('أدخل النقد الفعلي في الصندوق');
   const o=CD.s.first?H($('#co').value):0;if(CD.s.first&&(isNaN(o)||o<0))return alert('أدخل رصيد الافتتاح');
   const cnt=[];PR.forEach(p=>{const v=$('#c_'+p.id);if(v&&v.value!=='')cnt.push({p:p.id,c:parseInt(v.value,10)})});
@@ -926,6 +1111,7 @@ async function doClose(){
 }
 
 async function reopen(id){
+  if(navigator.onLine===false) return alert('لا يوجد اتصال بالإنترنت.');
   const r=prompt('سبب إعادة فتح اليوم:');if(!r)return;
   const {error}=await sb.rpc('reopen_day',{p_close:id,p_reason:r});
   if(error)return alert(error.message);
@@ -944,18 +1130,18 @@ async function histLoad(){
 function printClose(id){
   const c=HIST.find(x=>x.id===id);if(!c)return;
   const nm=i=>{const p=PR.find(x=>x.id===i);return p?pn(p):'صنف #'+i};
-  const w=window.open('','_blank');if(!w)return alert('اسمح بالنوافذ المنبثقة ثم أعد المحاولة');
-  w.document.write(`<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>إقفال ${c.close_date}</title><style>${PCSS}</style></head><body>${hdr()}<h2>تقرير إقفال يوم ${c.close_date} — ${esc(bname(c.branch_id))}</h2>
+  printHTML(`<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>إقفال ${c.close_date}</title><style>${PCSS}</style></head><body>${hdr()}<h2>تقرير إقفال يوم ${c.close_date} — ${esc(bname(c.branch_id))}</h2>
   <table class="s"><tr><td>الافتتاح: ${R(c.opening_cash)}</td><td>نقد: ${R(c.cash_sales)}</td><td>مدى: ${R(c.mada_sales)}</td><td>تحويل: ${R(c.transfer_sales)}</td></tr><tr><td>آجل: ${R(c.credit_sales)}</td><td>مصروفات نقدية: ${R(c.exp_cash)}</td><td>المتوقع: ${R(c.expected_cash)}</td><td>الفعلي: ${R(c.actual_cash)}</td></tr><tr><td colspan="4">الفرق: ${R(c.diff)}${c.note?' | ملاحظة: '+esc(c.note):''}</td></tr></table>
   <h3>الجرد</h3><table><tr><th>الصنف</th><th>الدفتري</th><th>الفعلي</th><th>الفرق</th></tr>${(c.day_close_items||[]).map(i=>`<tr><td>${esc(nm(i.product_id))}</td><td>${i.system_qty}</td><td>${i.counted_qty}</td><td>${i.counted_qty-i.system_qty}</td></tr>`).join('')||'<tr><td colspan="4">لم يُجرَ جرد</td></tr>'}</table>
   <div class="sg"><span>الموظف: ____________</span><span>اعتماد المدير: ____________</span></div></body></html>`);
-  w.document.close();w.focus();setTimeout(()=>w.print(),400);
 }
 
 function setView(){
   NEWLOGO=null;
+  let pushOn=false;
+  try{pushOn=localStorage.getItem('th_push_pref')==='1'&&('Notification' in window)&&Notification.permission==='granted';}catch(e){}
   $('#tab').innerHTML=`
-  <div class="mb-6"><span class="text-xs text-primary tracking-wider uppercase font-bold">إعدادات المنشأة والفوترة</span><h1 class="text-2xl font-bold text-on-surface mt-0.5">هوية المنشأة وضريبة القيمة المضافة</h1></div>
+  <div class="mb-6"><span class="text-xs text-primary tracking-wider uppercase font-bold">إعدادات المنشأة والفوترة والتطبيق</span><h1 class="text-2xl font-bold text-on-surface mt-0.5">هوية المنشأة وضريبة القيمة المضافة</h1></div>
   <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
     <div class="lg:col-span-7 bg-surface-container rounded-2xl p-6 shadow-sm border border-outline-variant/15">
       <h3 class="text-base font-bold text-on-surface mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-primary">storefront</span><span>بيانات المنشأة والضريبة</span></h3>
@@ -969,9 +1155,26 @@ function setView(){
       <div class="mb-5"><label class="block text-xs text-on-surface-variant mb-2">الشعار (صورة PNG أو JPG)</label><input type="file" accept="image/*" onchange="logoFile(this.files[0])" class="text-xs text-on-surface-variant file:mr-2 file:py-2 file:px-4 file:rounded-xl file:border-0 file:bg-surface-container-high file:text-on-surface file:font-bold cursor-pointer"><div class="mt-3"><img id="lg" src="${SET.logo?SET.logo:''}" ${SET.logo?'':'hidden'} class="h-20 rounded-xl bg-white p-1.5"></div></div>
       <button onclick="saveSet2()" class="bg-primary hover:bg-primary-container text-on-primary font-bold px-6 py-3 rounded-xl text-sm transition-all flex items-center gap-2 shadow-md"><span class="material-symbols-outlined text-[18px]">save</span><span>حفظ الإعدادات</span></button>
     </div>
-    <div class="lg:col-span-5 bg-surface-container rounded-2xl p-6 shadow-sm border border-outline-variant/15 flex flex-col justify-between">
-      <div><h3 class="text-base font-bold text-on-surface mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-primary">preview</span><span>معاينة ترويسة الفواتير والتقارير</span></h3><div id="setPrev" class="bg-white text-[#111] rounded-xl p-4 shadow-inner"></div></div>
-      <div class="mt-4 pt-4 border-t border-outline-variant/20 text-xs text-on-surface-variant">الفروع المسجلة حالياً: <b class="text-on-surface">${branches.map(b=>esc(b.name)).join(' • ')||'لا توجد فروع'}</b></div>
+
+    <div class="lg:col-span-5 flex flex-col gap-6">
+      <div class="bg-surface-container rounded-2xl p-6 shadow-sm border border-outline-variant/15 flex flex-col justify-between">
+        <div><h3 class="text-base font-bold text-on-surface mb-4 flex items-center gap-2"><span class="material-symbols-outlined text-primary">preview</span><span>معاينة ترويسة الفواتير والتقارير</span></h3><div id="setPrev" class="bg-white text-[#111] rounded-xl p-4 shadow-inner"></div></div>
+        <div class="mt-4 pt-4 border-t border-outline-variant/20 text-xs text-on-surface-variant">الفروع المسجلة حالياً: <b class="text-on-surface">${branches.map(b=>esc(b.name)).join(' • ')||'لا توجد فروع'}</b></div>
+      </div>
+
+      <div class="bg-surface-container rounded-2xl p-6 shadow-sm border border-outline-variant/15">
+        <h3 class="text-base font-bold text-on-surface mb-2 flex items-center gap-2"><span class="material-symbols-outlined text-primary">notifications_active</span><span>إشعارات التطبيق (Push Notifications)</span></h3>
+        <p class="text-xs text-on-surface-variant mb-4">استلام تنبيهات فورية عند تسجيل مبيعات جديدة أو وصول أصناف للحد الأدنى للمخزون.${isIOS()&&!isStandalone()?' (على الآيفون: أضف التطبيق للشاشة الرئيسية أولاً)':''}</p>
+        <div class="flex flex-wrap items-center gap-3">
+          <button onclick="togglePushPref()" class="px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 ${pushOn?'bg-error-container text-on-error-container':'bg-primary text-on-primary'}">
+            <span class="material-symbols-outlined text-[18px]">${pushOn?'notifications_off':'notifications_active'}</span>
+            <span>${pushOn?'إيقاف الإشعارات':'تفعيل الإشعارات'}</span>
+          </button>
+          <button onclick="if(_swReg)_swReg.update().then(()=>toast('تم فحص التحديثات'))" class="px-4 py-2.5 rounded-xl bg-surface-container-high text-on-surface text-xs font-bold flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-[18px]">refresh</span><span>فحص تحديثات التطبيق</span>
+          </button>
+        </div>
+      </div>
     </div>
   </div>`;
   setPreview();
@@ -989,6 +1192,7 @@ function logoFile(f){
 }
 
 async function saveSet2(){
+  if(navigator.onLine===false) return alert('لا يوجد اتصال بالإنترنت.');
   const vt=Number($('#s_v').value);if(isNaN(vt)||vt<0||vt>100)return alert('نسبة الضريبة غير صحيحة');
   const rows=[{key:'name',value:$('#s_n').value.trim()},{key:'phone',value:$('#s_p').value.trim()},{key:'vat_rate',value:String(vt)},{key:'vat_no',value:$('#s_t').value.trim()}];
   if(NEWLOGO)rows.push({key:'logo',value:NEWLOGO});
@@ -997,13 +1201,9 @@ async function saveSet2(){
 }
 
 function xl(){if(typeof XLSX==='undefined'){alert('تعذر تحميل مكتبة Excel: تأكد من الاتصال بالإنترنت');return false;}return true;}
-
 function saveX(name,sheets){const wb=XLSX.utils.book_new();wb.Workbook={Views:[{RTL:true}]};sheets.forEach(s=>XLSX.utils.book_append_sheet(wb,XLSX.utils.json_to_sheet(s[1]),s[0]));XLSX.writeFile(wb,name);}
-
 function tplX(){if(!xl())return;saveX('قالب_المخزون.xlsx',[['المخزون',[{'التصنيف':'زيوت','الصنف':'زيت 5W30','الشركة':'شركة المثال','المقاس/النوع':'4 لتر','الوحدة':'علبة','سعر الشراء':40,'سعر البيع (دون ضريبة)':60,'الكمية':50,'الفرع':(branches[0]&&branches[0].name)||'','حد التنبيه':10}]]]);}
-
 function expInv(){if(!xl())return;saveX('المخزون_'+today()+'.xlsx',[['المخزون',PR.map(p=>{const o={'التصنيف':p.category,'الصنف':p.name,'الشركة':p.brand||'','المقاس/النوع':p.size||'','الوحدة':p.unit,'سعر الشراء':p.cost/100,'سعر البيع (دون ضريبة)':p.price/100};branches.forEach(b=>o[b.name]=sq(p.id,b.id));const t=branches.reduce((a,b)=>a+sq(p.id,b.id),0);o['الإجمالي']=t;o['قيمة المخزون']=t*p.cost/100;return o;})]]);}
-
 function expSales(){if(!xl())return;saveX('المبيعات_'+V.from+'_'+V.to+'.xlsx',[['المبيعات',DATA.S.map(x=>({'رقم':x.id,'التاريخ':x.sale_date,'الفرع':bname(x.branch_id),'العامل':names[x.worker_id]||'','البند':x.item,'الكمية':x.qty,'الصافي (دون ضريبة)':net(x)/100,'نسبة الضريبة %':Number(x.vat_rate)||0,'الضريبة':(x.vat_amt||0)/100,'الإجمالي':tot(x)/100,'التكلفة':cogs(x)/100,'الربح':(net(x)-cogs(x))/100,'نقد':x.cash_amt/100,'مدى':x.mada_amt/100,'تحويل':x.transfer_amt/100,'آجل':x.credit_amt/100,'الحالة':x.void?'ملغاة':''}))]]);}
 
 async function xlFile(f){
@@ -1029,6 +1229,7 @@ async function xlFile(f){
 }
 
 async function doImp(){
+  if(navigator.onLine===false) return alert('لا يوجد اتصال بالإنترنت.');
   const mode=$('#im').value,L=IMP.filter(x=>!x.err),fail=[];let ok=0;$('#ib').disabled=true;
   const key=p=>[p.category,p.name,p.brand||'',p.size||''].map(s=>String(s).trim().toLowerCase()).join('|');
   for(const r of L){
@@ -1046,16 +1247,13 @@ function printInv(id){const x=DATA.S.find(s=>s.id===id);if(x)printSaleObj(x);}
 
 function printSaleObj(x){
   const emp=names[x.worker_id]||(me?me.name:'');
-  const w=window.open('','_blank');if(!w)return alert('اسمح بالنوافذ المنبثقة ثم أعد المحاولة');
-  w.document.write(`<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>فاتورة ${x.id}</title><style>${PCSS.replace('A4','A5')}</style></head><body>${hdr()}<h2>فاتورة رقم ${x.id}</h2>
+  printHTML(`<!DOCTYPE html><html dir="rtl" lang="ar"><head><meta charset="utf-8"><title>فاتورة ${x.id}</title><style>${PCSS.replace('A4','A5')}</style></head><body>${hdr()}<h2>فاتورة رقم ${x.id}</h2>
   <div>التاريخ: ${x.sale_date} | الفرع: ${esc(bname(x.branch_id))} | الموظف: ${esc(emp)}${x.customer?' | العميل: '+esc(x.customer):''}</div>
   <table><tr><th>البند</th><th>الكمية</th><th>سعر الوحدة</th><th>الخصم</th><th>المجموع قبل الضريبة</th></tr><tr><td>${esc(x.item)}</td><td>${x.qty}</td><td>${R(x.unit_price)}</td><td>${R(x.discount)}</td><td>${R(net(x))}</td></tr></table>
   <table><tr><td>الضريبة (${Number(x.vat_rate)||0}%): ${R(x.vat_amt||0)}</td><td><b>الإجمالي: ${R(tot(x))}</b></td></tr><tr><td colspan="2">الدفع: ${esc(payTxt(x))}</td></tr></table>
   <p style="font-size:10px">فاتورة داخلية صادرة من النظام، وليست فاتورة إلكترونية معتمدة من هيئة الزكاة والضريبة والجمارك.</p></body></html>`);
-  w.document.close();w.focus();setTimeout(()=>w.print(),400);
 }
 
-/* ===== إضافات: الوضع النهاري/الليلي، مشاركة الإقفال، خروج تلقائي عند الخمول، تنبيه انقطاع الاتصال ===== */
 function setTheme(m,save){
   const r=document.documentElement;
   r.classList.toggle('light',m==='light');r.classList.toggle('dark',m!=='light');
@@ -1070,28 +1268,42 @@ function shareClose(id){
   const t=['إقفال '+(SET.name||'TireHub')+' — '+bname(c.branch_id),'التاريخ: '+c.close_date,
     'نقد: '+R(c.cash_sales)+' | مدى: '+R(c.mada_sales)+' | تحويل: '+R(c.transfer_sales)+' | آجل: '+R(c.credit_sales),
     'مصروفات نقدية: '+R(c.exp_cash),'المتوقع في الصندوق: '+R(c.expected_cash),'الفعلي: '+R(c.actual_cash),'الفرق: '+R(c.diff)].join('\n');
-  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank');
+  window.open('https://wa.me/?text='+encodeURIComponent(t),'_blank','noopener,noreferrer');
 }
 
-/* الخروج التلقائي بعد فترة خمول. تقدر تغيّر المدة بإضافة سطر في config.js:  const IDLE_MINUTES = 45; */
 const IDLE_MIN=(typeof IDLE_MINUTES!=='undefined'&&Number(IDLE_MINUTES)>0)?Number(IDLE_MINUTES):30;
 let _idleT=null;
 function resetIdle(){
   clearTimeout(_idleT);
   if(!me)return;
-  _idleT=setTimeout(async()=>{try{await sb.auth.signOut();}catch(e){}location.reload();},IDLE_MIN*60000);
+  try{sessionStorage.setItem('th_last_active',String(Date.now()));}catch(e){}
+  _idleT=setTimeout(()=>logout(),IDLE_MIN*60000);
 }
+
 (function(){
   ['click','keydown','touchstart','pointerdown'].forEach(n=>{try{addEventListener(n,resetIdle,{passive:true});}catch(e){}});
+  document.addEventListener('visibilitychange',async()=>{
+    if(document.visibilityState!=='visible') return;
+    if(_swReg){try{_swReg.update();}catch(e){}}
+    if(!me) return;
+    try{
+      const last=Number(sessionStorage.getItem('th_last_active')||0);
+      if(last&&Date.now()-last>IDLE_MIN*60000){await logout();return;}
+    }catch(e){}
+    resetIdle();
+    try{await sb.auth.getSession();}catch(e){}
+  });
   try{
     const bar=document.createElement('div');
-    bar.className='fixed top-0 inset-x-0 z-[110] hidden bg-error text-on-error text-center text-sm font-bold py-2';
+    bar.className='fixed top-0 inset-x-0 z-[110] hidden bg-error text-on-error text-center text-sm font-bold py-2 pt-[max(0.5rem,env(safe-area-inset-top))]';
     bar.textContent='لا يوجد اتصال بالإنترنت — لن تُحفظ العمليات حتى يعود الاتصال';
     document.body.appendChild(bar);
     const upd=()=>bar.classList.toggle('hidden',navigator.onLine!==false);
     addEventListener('online',upd);addEventListener('offline',upd);upd();
   }catch(e){}
 })();
+
+initPWA();
 start();
 </script>
 </body>
